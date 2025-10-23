@@ -1,0 +1,20 @@
+# PyCharm
+.idea/
+*.iws
+*.iml
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+venv/
+.venv/
+
+# Database
+*.sqlite3
+*.db
+
+# Logs
+*.log
