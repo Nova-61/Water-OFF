@@ -5,12 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="24ee9e7a-5eb2-4139-9beb-6165b24d0096" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/OFF.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/outage_backend/outage_backend/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/outage_backend/settings.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/outage_backend/outage_backend/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/outage_backend/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/outage_backend/outages/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/addres_info/__init__.py" afterDir="false" />
@@ -87,7 +82,7 @@
       <option name="presentableId" value="Default" />
       <updated>1761117902212</updated>
       <workItem from="1761117906135" duration="10587000" />
-      <workItem from="1761221154806" duration="2620000" />
+      <workItem from="1761221154806" duration="3258000" />
     </task>
     <servers />
   </component>
