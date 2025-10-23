@@ -39,13 +39,11 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
-    # 📦 СТОРОННИЕ ПРИЛОЖЕНИЯ
     'rest_framework',
     'corsheaders',  # Для запросов с фронтенда
     'django_filters',  # Для фильтрации API
     'drf_yasg',  # Для документации API
 
-    # 🏠 ВАШИ ПРИЛОЖЕНИЯ
     'report',
     'addres_info',
 ]
