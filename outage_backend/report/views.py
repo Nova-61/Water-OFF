@@ -12,9 +12,12 @@ class OutageViewSet(viewsets.ModelViewSet):
     queryset = Outage.objects.all()
     serializer_class = OutageSerializer
     filter_backends = [DjangoFilterBackend]
-    filterset_fields = ['outage_type', 'status', 'severity']
+    filterset_fields = ['outage_type', 'status', 'severity']  # Поля для фильтрации
+
     @action(detail=False, methods=['get'])
     def active(self, request):
+        # API endpoint: GET /api/report/active/
+        # Возвращает активные отключения (текущее время между start_date и end_date)
         now = timezone.now()
         active_outages = self.get_queryset().filter(
             start_date__lte=now,
@@ -26,6 +29,8 @@ class OutageViewSet(viewsets.ModelViewSet):
 
     @action(detail=False, methods=['get'])
     def upcoming(self, request):
+        # API endpoint: GET /api/report/upcoming/
+        # Возвращает предстоящие отключения
         upcoming_outages = self.get_queryset().filter(
             start_date__gt=timezone.now(),
             status='planned'
@@ -35,29 +40,32 @@ class OutageViewSet(viewsets.ModelViewSet):
 
     @action(detail=True, methods=['post'])
     def add_update(self, request, pk=None):
+        # API endpoint: POST /api/report/{id}/add_update/
+        # Добавляет обновление к конкретному отключению
         outage = self.get_object()
         serializer = OutageUpdateSerializer(data=request.data)
         if serializer.is_valid():
             serializer.save(outage=outage)
             return Response(serializer.data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTеTP_400_BAD_REQUEST)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
 @api_view(['GET'])
 def search_outages(request):
+    # API endpoint: GET /api/search/?address=ул.Ленина
+    # Поиск отключений по адресу
     address_query = request.GET.get('address', '')
-
     outages = Outage.objects.filter(
         address__address__icontains=address_query
     )
-
     serializer = OutageSerializer(outages, many=True)
     return Response(serializer.data)
 
 
 @api_view(['GET'])
 def widget_data(request):
-
+    # API endpoint: GET /api/widget-data/?address=ул.Ленина
+    # Данные для виджета на фронтенде
     address = request.GET.get('address', '')
 
     widget_data = {
@@ -72,28 +80,23 @@ def widget_data(request):
     now = timezone.now()
 
     if address:
+        # Активные отключения для конкретного адреса
         active_outages = Outage.objects.filter(
             address__address__icontains=address,
             start_date__lte=now,
             end_date__gte=now,
             status__in=['in_progress', 'planned']
         )[:5]
+        widget_data['active_outages'] = OutageSerializer(active_outages, many=True).data
 
-        widget_data['active_outages'] = OutageSerializer(
-            active_outages,
-            many=True
-        ).data
-
+    # Предстоящие отключения (все)
     upcoming_outages = Outage.objects.filter(
         start_date__gt=now,
         status='planned'
     ).order_by('start_date')[:3]
+    widget_data['upcoming_outages'] = OutageSerializer(upcoming_outages, many=True).data
 
-    widget_data['upcoming_outages'] = OutageSerializer(
-        upcoming_outages,
-        many=True
-    ).data
-
+    # Статистика
     widget_data['stats']['total_active'] = Outage.objects.filter(
         start_date__lte=now,
         end_date__gte=now

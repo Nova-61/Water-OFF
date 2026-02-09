@@ -5,27 +5,28 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="24ee9e7a-5eb2-4139-9beb-6165b24d0096" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/outage_backend/outage_backend/asgi.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/outage_backend/outage_backend/wsgi.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/outage_backend/outage_parser/celery.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/outage_backend/outage_parser/management/commands/parse_outages.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/outage_backend/outage_parser/parser.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/outage_backend/outage_parser/tasks.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/OFF.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/OFF.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/outage_backend/addres_info/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/address_info/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/outage_backend/addres_info/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/address_info/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/outage_backend/addres_info/apps.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/address_info/apps.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/outage_backend/addres_info/migrations/0001_initial.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outage_backend/addres_info/migrations/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/address_info/migrations/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/outage_backend/addres_info/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/address_info/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/outage_backend/addres_info/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/address_info/serializers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/outage_backend/addres_info/tests.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/address_info/tests.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/outage_backend/addres_info/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/address_info/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/outage_backend/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/db.sqlite3" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/outage_backend/outage_backend/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/outage_backend/settings.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/outage_backend/outage_backend/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/outage_backend/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/outage_backend/outages/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/addres_info/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/outage_backend/outages/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/addres_info/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/outage_backend/outages/apps.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/report/apps.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/outage_backend/outages/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/report/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/outage_backend/outages/migrations/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/addres_info/migrations/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/outage_backend/outages/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/report/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/outage_backend/outages/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/report/serializers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/outage_backend/outages/tests.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/addres_info/tests.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/outage_backend/outages/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/report/views.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/outage_backend/requests/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/report/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/outage_backend/requests/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/report/admin.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/outage_backend/requests/apps.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/addres_info/apps.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/outage_backend/requests/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/addres_info/migrations/0001_initial.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/outage_backend/requests/migrations/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/report/migrations/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/outage_backend/requests/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/addres_info/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/outage_backend/requests/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/addres_info/serializers.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/outage_backend/requests/tests.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/report/tests.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/outage_backend/requests/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/addres_info/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/outage_backend/report/migrations/0001_initial.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outage_backend/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/outage_backend/requirements.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,14 +58,21 @@
   &quot;keyToString&quot;: {
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Snake/PycharmProjects/OFF/outage_backend&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.pycharm.community.ide.impl.configuration.PythonContentEntriesConfigurable&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Snake\PycharmProjects\OFF\outage_backend" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -82,7 +90,15 @@
       <option name="presentableId" value="Default" />
       <updated>1761117902212</updated>
       <workItem from="1761117906135" duration="10587000" />
-      <workItem from="1761221154806" duration="4558000" />
+      <workItem from="1761221154806" duration="5371000" />
+      <workItem from="1761226587621" duration="1977000" />
+      <workItem from="1761230413247" duration="1512000" />
+      <workItem from="1761283312356" duration="448000" />
+      <workItem from="1761294180991" duration="2328000" />
+      <workItem from="1761371159523" duration="1175000" />
+      <workItem from="1761636828382" duration="1393000" />
+      <workItem from="1761638248446" duration="3000000" />
+      <workItem from="1761710171588" duration="489000" />
     </task>
     <servers />
   </component>

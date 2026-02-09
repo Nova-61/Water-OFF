@@ -39,27 +39,31 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
-    'rest_framework',
-    'corsheaders',  # Для запросов с фронтенда
-    'django_filters',  # Для фильтрации API
-    'drf_yasg',  # Для документации API
+    'rest_framework',  # для создания API
+    'corsheaders',  # разрешает запросы с других доменов (для фронтенда)
+    'django_filters',  # добавляет фильтрацию в API
+    'drf_yasg',  # создает красивую документацию API
+    'report',  # наше приложение с отключениями
+    'address_info',  # наше приложение с заявками пользователей
 
-    'report',
-    'addres_info',
+    'drf_spectacular',
+    'outage_parser',
 ]
 
 REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
-        'rest_framework.permissions.AllowAny',  # Разрешаем доступ всем
+        'rest_framework.permissions.AllowAny',  # Разрешаем доступ всем к API
     ],
     'DEFAULT_FILTER_BACKENDS': [
         'django_filters.rest_framework.DjangoFilterBackend',  # Включаем фильтрацию
     ],
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
-    'PAGE_SIZE': 20  # Пагинация - разбиваем на страницы по 20 записей
+    'PAGE_SIZE': 20,  # Разбиваем большие списки на страницы по 20 записей
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
 
-CORS_ALLOW_ALL_ORIGINS = True
+
+CORS_ALLOW_ALL_ORIGINS = True  # Разрешаем запросы с любого фронтенд-домена
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -142,3 +146,18 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Настройки Celery
+CELERY_BROKER_URL = 'redis://localhost:6379/0'
+CELERY_RESULT_BACKEND = 'redis://localhost:6379/0'
+CELERY_TIMEZONE = 'Europe/Moscow'
+
+# Расписание для Celery Beat
+CELERY_BEAT_SCHEDULE = {
+    'parse-outages-daily': {
+        'task': 'outage_parser.tasks.parse_outages_daily',
+        'schedule': 86400.0,  # Каждые 24 часа
+        # Или для теста каждые 10 минут:
+        # 'schedule': 600.0,
+    },
+}
