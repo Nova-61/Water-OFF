@@ -49,6 +49,48 @@ class OutageViewSet(viewsets.ModelViewSet):
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
+    @action(detail=False, methods=['get'])
+    def by_address(self, request):
+        # API endpoint: GET /api/report/by_address/?address=ул.Ленина
+        # Возвращает отключения по адресу
+        address_query = request.GET.get('address', '')
+        if not address_query:
+            return Response({'error': 'address parameter is required'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        outages = self.get_queryset().filter(
+            address__address__icontains=address_query
+        )
+        serializer = self.get_serializer(outages, many=True)
+        return Response(serializer.data)
+
+    @action(detail=False, methods=['get'])
+    def statistics(self, request):
+        # API endpoint: GET /api/report/statistics/
+        # Возвращает статистику отключений
+        now = timezone.now()
+        stats = {
+            'total_outages': self.get_queryset().count(),
+            'active_outages': self.get_queryset().filter(
+                start_date__lte=now,
+                end_date__gte=now,
+                status__in=['planned', 'in_progress']
+            ).count(),
+            'upcoming_outages': self.get_queryset().filter(
+                start_date__gt=now,
+                status='planned'
+            ).count(),
+            'completed_outages': self.get_queryset().filter(
+                status='completed'
+            ).count(),
+            'by_type': {
+                'hot_water': self.get_queryset().filter(outage_type='hot_water').count(),
+                'cold_water': self.get_queryset().filter(outage_type='cold_water').count(),
+                'electricity': self.get_queryset().filter(outage_type='electricity').count(),
+                'heating': self.get_queryset().filter(outage_type='heating').count(),
+            }
+        }
+        return Response(stats)
+
 
 @api_view(['GET'])
 def search_outages(request):

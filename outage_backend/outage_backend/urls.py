@@ -1,8 +1,8 @@
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from outage_backend.report.views import OutageViewSet, search_outages, widget_data
-from outage_backend.address_info.views import UserRequestViewSet
+from report.views import OutageViewSet, search_outages, widget_data
+from address_info.views import UserRequestViewSet
 
 router = DefaultRouter()
 router.register('report', OutageViewSet)
